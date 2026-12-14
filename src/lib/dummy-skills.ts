@@ -1,0 +1,67 @@
+export const dummySkills: SkillRecord[] = [
+	{
+		id: "skill-001",
+		title: "Web Research",
+		slug: "web-research",
+		description:
+			"Search the web, compare reliable sources, and summarize findings with citations.",
+		category: "Research",
+		tags: ["web", "research", "citations"],
+		installCommand: "npx skild install web-research",
+		createdAt: "2026-12-10T09:00:00.000Z",
+		authorClerkId: null,
+		authorEmail: "research@skild.dev",
+	},
+	{
+		id: "skill-002",
+		title: "Code Review",
+		slug: "code-review",
+		description:
+			"Review code changes for correctness, maintainability, and test coverage.",
+		category: "Development",
+		tags: ["code", "review", "quality"],
+		installCommand: "npx skild install code-review",
+		createdAt: "2026-12-09T14:30:00.000Z",
+		authorClerkId: null,
+		authorEmail: "engineering@skild.dev",
+	},
+	{
+		id: "skill-003",
+		title: "Meeting Notes",
+		slug: "meeting-notes",
+		description:
+			"Turn meeting transcripts into concise notes, decisions, and follow-up actions.",
+		category: "Productivity",
+		tags: ["meetings", "summaries", "planning"],
+		installCommand: "npx skild install meeting-notes",
+		createdAt: "2026-12-08T11:15:00.000Z",
+		authorClerkId: null,
+		authorEmail: "productivity@skild.dev",
+	},
+	{
+		id: "skill-004",
+		title: "Data Explorer",
+		slug: "data-explorer",
+		description:
+			"Inspect structured datasets, identify useful patterns, and explain results clearly.",
+		category: "Data",
+		tags: ["data", "analysis", "insights"],
+		installCommand: "npx skild install data-explorer",
+		createdAt: "2026-12-07T16:45:00.000Z",
+		authorClerkId: null,
+		authorEmail: "data@skild.dev",
+	},
+	{
+		id: "skill-005",
+		title: "Documentation Writer",
+		slug: "documentation-writer",
+		description:
+			"Create and update practical documentation from source code and project context.",
+		category: "Writing",
+		tags: ["docs", "writing", "developer-tools"],
+		installCommand: "npx skild install documentation-writer",
+		createdAt: "2026-12-06T08:20:00.000Z",
+		authorClerkId: null,
+		authorEmail: "docs@skild.dev",
+	},
+];
