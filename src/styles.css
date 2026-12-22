@@ -562,7 +562,7 @@
     }
 
     .stats {
-      @apply flex items-center gap-4;
+      @apply flex items-center justify-between gap-4;
     }
 
     .upvote {
