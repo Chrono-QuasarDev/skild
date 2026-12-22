@@ -557,12 +557,16 @@
       @apply opacity-100;
     }
 
+    &:focus-visible .copy {
+      @apply opacity-100
+    }
+
     .footer {
       @apply flex items-center justify-between border-t border-border-subtle pt-2;
     }
 
     .stats {
-      @apply flex items-center gap-4;
+      @apply flex items-center justify-between gap-4;
     }
 
     .upvote {
