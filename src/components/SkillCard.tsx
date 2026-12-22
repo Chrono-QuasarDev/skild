@@ -59,7 +59,9 @@ const SkillCard = ({
               <p>Godfred</p>
               <p>
                 {createdAt
-                  ? new Date(createdAt as string).toLocaleDateString()
+                  ? new Date(createdAt as string).toLocaleDateString("en-US", {
+                      timeZone: "UTC",
+                    })
                   : "Unknown Date"}
               </p>
             </div>
