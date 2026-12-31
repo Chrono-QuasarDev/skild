@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowBigUp,
@@ -14,20 +15,42 @@ const SkillCard = ({
   category,
   createdAt,
   description,
+  id,
   installCommand,
   tags,
   title,
 }: SkillRecord) => {
   const [copied, setCopied] = useState(false);
+  const posthog = usePostHog();
+
+  const captureSkillOpened = (source: "overlay" | "title" | "open_link") => {
+    if (!import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim()) return;
+    posthog.capture("skill_opened", { skill_id: id, category, source });
+  };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(installCommand);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
+      if (import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim()) {
+        posthog.capture("install_command_copied", { skill_id: id, category });
+        posthog.logger.info("Install command copied to clipboard", {
+          skill_id: id,
+          category,
+        });
+      }
     } catch (error) {
       console.error("Failed to copy install command", error);
       setCopied(false);
+      if (import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim()) {
+        posthog.captureException(error, { skill_id: id });
+        posthog.logger.error("Install command clipboard write failed", {
+          skill_id: id,
+          category,
+          error_name: error instanceof Error ? error.name : "unknown",
+        });
+      }
     }
   };
 
@@ -38,6 +61,7 @@ const SkillCard = ({
         tabIndex={-1}
         aria-label={`Open ${title}`}
         className="overlay"
+        onClick={() => captureSkillOpened("overlay")}
       />
 
       <div className="chrome">
@@ -71,7 +95,11 @@ const SkillCard = ({
         </div>
 
         <div className="summary">
-          <Link to="/skills" className="title-link">
+          <Link
+            to="/skills"
+            className="title-link"
+            onClick={() => captureSkillOpened("title")}
+          >
             <h3>{title}</h3>
           </Link>
 
@@ -106,7 +134,12 @@ const SkillCard = ({
             </div>
 
             <div className="actions">
-              <Link to="/skills" className="open" title={`Open ${title}`}>
+              <Link
+                to="/skills"
+                className="open"
+                title={`Open ${title}`}
+                onClick={() => captureSkillOpened("open_link")}
+              >
                 <span>Open</span>
                 <ArrowUpRight size={14} />
               </Link>

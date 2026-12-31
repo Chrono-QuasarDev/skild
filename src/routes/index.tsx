@@ -1,11 +1,21 @@
 import SkillCard from "#/components/SkillCard";
 import { dummySkills } from "#/lib/dummy-skills";
+import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Terminal } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
+	const posthog = usePostHog();
+
+	const captureCta = (
+		event: "browse_registry_clicked" | "publish_skill_clicked",
+	) => {
+		if (!import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim()) return;
+		posthog.capture(event);
+	};
+
 	return (
 		<div id="home">
 			<section className="hero">
@@ -22,11 +32,19 @@ function Home() {
 				</div>
 
 				<div className="actions">
-					<Link to="/skills" className="btn-primary">
+					<Link
+						to="/skills"
+						className="btn-primary"
+						onClick={() => captureCta("browse_registry_clicked")}
+					>
 						<Terminal size={18} />
 						<span>Browse Registry</span>
 					</Link>
-					<Link to="/skills/new" className="btn-secondary">
+					<Link
+						to="/skills/new"
+						className="btn-secondary"
+						onClick={() => captureCta("publish_skill_clicked")}
+					>
 						Publish Skill
 					</Link>
 				</div>

@@ -3,5 +3,9 @@
   "name": "tanstack-start-app",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry"
+  "main": "@tanstack/react-start/server-entry",
+  "vars": {
+    "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN": "phc_Cn4e28DrjSuUi2t6XziEMzCVmk2UqYEpEvCfAJNZ8uNJ",
+    "VITE_PUBLIC_POSTHOG_HOST": "https://us.i.posthog.com"
+  }
 }
